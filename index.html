@@ -325,6 +325,34 @@ s{font-weight:600;color:var(--muted);font-size:.78em}
 .l-in .l-h{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.4}
 .m-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 
+/* Phone preview (computers only) */
+.util-r{display:flex;align-items:center;height:100%;gap:14px}
+.login-top .util-r{height:44px}
+.pv-btn{display:none}
+html.in-frame{scrollbar-width:none}
+html.in-frame::-webkit-scrollbar{display:none}
+#phone{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+#phone[open]{display:grid;place-items:center}
+#phone::backdrop{background:radial-gradient(60% 70% at 50% 45%,#30333A 0,#0E0F11 100%)}
+.pv-info{position:absolute;left:32px;top:28px;max-width:calc(50% - 250px)}
+.pv-info h2{color:#fff;font-size:20px}
+.pv-info p{color:#B9BDC4;font-size:14px;margin-top:8px}
+.pv-x{position:absolute;right:28px;top:24px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.5);border-radius:2px;font-weight:700;font-size:14px;color:#fff}
+.pv-x:hover{background:#fff;color:var(--ink)}
+.pv-x .ic{width:20px;height:20px}
+.pv-x:focus-visible{outline-color:#fff}
+.pv-stage{width:calc(414px * var(--k,1));height:calc(868px * var(--k,1))}
+.pv-dev{width:414px;height:868px;padding:12px;border-radius:64px;background:#0B0B0C;box-shadow:inset 0 0 0 2px #2B2D31,0 0 0 2px #45484E,0 40px 90px rgba(0,0,0,.6);transform:scale(var(--k,1));transform-origin:0 0}
+.pv-scr{width:390px;height:844px;border-radius:52px;overflow:hidden;background:#fff;display:flex;flex-direction:column;position:relative}
+.pv-status{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:2px 30px 0 52px;background:#fff;color:#000;font:600 16px/1 -apple-system,"SF Pro Text",system-ui,sans-serif}
+.pv-status.strip{background:var(--strip);color:#fff}
+.pv-island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px}
+.pv-sig{display:flex;align-items:center;gap:5px}
+.pv-sig svg{height:12px;width:auto;fill:currentColor}
+.pv-scr iframe{flex:1;min-height:0;width:390px;border:0;display:block;background:#fff}
+.pv-home{flex:none;height:24px;background:#fff;position:relative}
+.pv-home::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#000}
+
 /* Toast */
 .toast{position:fixed;z-index:50;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 6px);margin:0 auto;max-width:440px;background:var(--ink);color:#fff;border-radius:4px;padding:6px 8px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
 .toast.on{opacity:1;transform:none;visibility:visible}
@@ -351,6 +379,13 @@ s{font-weight:600;color:var(--muted);font-size:.78em}
   .brand{font-size:24px}
   .top .who{display:none}
   .admin-top .who{display:block}
+  .pv-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 10px;border:1px solid rgba(255,255,255,.75);border-radius:2px;font-size:13px;font-weight:700;color:#fff}
+  .pv-btn .ic{width:18px;height:18px}
+  .pv-btn:hover{background:#fff;color:var(--red-deep)}
+  .pv-btn:focus-visible{outline-color:#fff}
+  .login-top .pv-btn{height:36px;border-color:var(--ink);color:var(--ink)}
+  .login-top .pv-btn:hover{background:var(--ink);color:#fff}
+  .login-top .pv-btn:focus-visible{outline-color:var(--ink)}
   .dnav{display:flex;align-items:center;gap:6px;height:100%}
   .dnav a{display:flex;align-items:center;gap:10px;height:100%;padding:0 16px;font-weight:600;color:#C9CBD0;position:relative}
   .dnav a:hover,.dnav a[aria-current=page]{color:#fff}
@@ -422,6 +457,7 @@ s{font-weight:600;color:var(--muted);font-size:.78em}
 <div class="toast" id="toast" role="status" aria-live="polite"><span></span><button type="button" hidden></button></div>
 <div class="sr" id="say" aria-live="polite"></div>
 <dialog id="mail" aria-labelledby="mail-h"></dialog>
+<dialog id="phone" aria-labelledby="pv-h"></dialog>
 
 <script>
 (() => {
@@ -515,6 +551,7 @@ const ZH = {
   'No orders here':'這裡沒有訂單','New orders show up here as soon as a customer submits them.':'客戶一提交訂單，就會在這裡顯示。',
   'Products':'產品','Products and stock':'產品與庫存','Change a price or stock count here and customers see it right away.':'在這裡修改價格或庫存，客戶會立即看到。','Price per unit':'每件價格','Cases in stock':'庫存箱數','{0} or fewer cases shows as Low Stock. 0 shows as Out of Stock.':'{0} 箱或以下顯示「庫存偏低」，0 箱顯示「缺貨」。',
   'Confirmation email':'確認電郵','This is what the customer receives. The demo does not send real email.':'客戶會收到這封電郵。示範版不會真的寄出。','From':'寄件人','To':'收件人','Subject':'主旨','Close':'關閉','Done':'完成',
+  'Phone view':'手機版','Phone preview':'手機版預覽','KY Trading on a phone':'手機上的 KY Trading','Tap and scroll inside the phone, as on a real one. What you change there also shows on this page.':'在手機畫面裡點擊和捲動，就像用真的手機一樣。在裡面做的改動，這個頁面也會同步。',
   'Your KY Trading order {0} is confirmed':'你的 KY Trading 訂單 {0} 已確認','Your order is confirmed':'訂單已確認','Hi {0},':'{0} 你好：',
   'Thank you for your order. Everything below is in stock and we are getting it ready to ship.':'感謝你的訂購。以下產品均有庫存，我們正在準備出貨。',
   'We will invoice this order on your {0} terms. Taxes and freight are added to the invoice.':'我們會按你的 {0} 付款條件開立發票，稅項和運費會加在發票上。','Questions? Just reply to this email.':'如有疑問，直接回覆這封電郵即可。',
@@ -591,7 +628,8 @@ const PATHS = {
   search:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>', check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   back:'<path d="m14.500 5-7 7 7 7"/>', x:'<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>', down:'<path d="m6 9.500 6 6 6-6"/>',
-  mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 6.500 8.500 6.500 8.500-6.500"/>'
+  mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 6.500 8.500 6.500 8.500-6.500"/>',
+  phone:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const brand = () => `<span class="brand"><b>KY</b> TRADING</span>`;
@@ -604,6 +642,9 @@ const langSwitch = () => `<div class="switch lang" role="group" aria-label="${t(
 /* ------------------------------------------------------------------
    STATE (kept in this browser only)
 ------------------------------------------------------------------- */
+const IN_FRAME = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+if (IN_FRAME) document.documentElement.classList.add('in-frame');
+const phoneBtn = () => IN_FRAME ? '' : `<button type="button" class="pv-btn" data-a="phone" data-fk="pv">${ic('phone')}<span>${t('Phone view')}</span></button>`;
 const KEY = 'ky-portal-demo-2';
 const fresh = () => ({auth:false, admin:false, lang:'en', cart:{}, adj:[], prod:{}, po:'', note:'', seq:10487, orders:seedOrders(), saved:Date.now()});
 let S = fresh();
@@ -629,7 +670,7 @@ const stepper = (id, q, scope, min, max, label) => `<div class="step" role="grou
 
 const vLogin = () => `<div class="login">
   <section class="login-hero">
-    <div class="login-top">${brand()}${langSwitch()}</div>
+    <div class="login-top">${brand()}<div class="util-r">${phoneBtn()}${langSwitch()}</div></div>
     <p class="lead">${t('Korean beauty for your store, by the case.')}</p>
     <p class="sub">${t('See current prices and stock, order by the case, and follow every order in one place.')}</p>
     ${scene()}
@@ -786,6 +827,38 @@ function openMail(o, then){
   d.showModal(); d.querySelector('.m-body').scrollTop = 0;
 }
 
+/* Phone preview: the same page inside a phone-sized frame, for showing the phone layout on a computer.
+   Both copies share this browser's saved data, so a change made in either one shows in the other. */
+const PV_W = 414, PV_H = 868;
+const SIG = `<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.6c2.300 0 4.400.900 6 2.400l1.200-1.300A10.400 10.400 0 0 0 8 .800 10.400 10.400 0 0 0 .800 3.700L2 5c1.600-1.500 3.700-2.400 6-2.400Zm0 3.600c1.300 0 2.500.500 3.500 1.300l1.200-1.300A7 7 0 0 0 8 4.400a7 7 0 0 0-4.700 1.800l1.200 1.300C5.500 6.700 6.700 6.200 8 6.200Zm0 3.600-2.200-2.300a3.200 3.200 0 0 1 4.400 0Z"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.200" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.300-1.100 1.300-2S25.800 4.300 25 4Z" opacity=".4"/></svg>`;
+let pvLang = '';
+const vPhoneBar = () => `<div class="pv-info"><h2 id="pv-h">${t('Phone preview')}</h2><p>${t('Tap and scroll inside the phone, as on a real one. What you change there also shows on this page.')}</p></div>
+  <button class="pv-x" type="button" data-a="closephone">${ic('x')}<span>${t('Close')}</span></button>`;
+const fitPhone = () => $('#phone').style.setProperty('--k', Math.min(1, (innerHeight - 40) / PV_H, (innerWidth - 32) / PV_W).toFixed(3));
+function openPhone(){
+  const d = $('#phone'); pvLang = S.lang;
+  d.innerHTML = `<div class="pv-bar" id="pv-bar">${vPhoneBar()}</div>
+    <div class="pv-stage"><div class="pv-dev"><div class="pv-scr">
+      <div class="pv-status ${S.auth ? 'strip' : ''}" id="pv-status" aria-hidden="true"><span class="pv-time">9:41</span><span class="pv-island"></span><span class="pv-sig">${SIG}</span></div>
+      <iframe title="${t('KY Trading on a phone')}" src="${location.pathname + location.hash}"></iframe>
+      <div class="pv-home" aria-hidden="true"></div></div></div></div>`;
+  fitPhone(); d.showModal();
+}
+window.addEventListener('resize', () => { if (!$('#phone').open) return; if (innerWidth < 900) $('#phone').close(); else fitPhone(); });
+window.addEventListener('message', e => {
+  const f = $('#phone iframe');
+  if (!f || e.source !== f.contentWindow || !e.data) return;
+  if (e.data.ky === 'top') $('#pv-status').classList.toggle('strip', e.data.v === 'strip');
+  if (e.data.ky === 'esc') $('#phone').close();
+});
+/* Escape inside the phone closes the preview, unless the phone has its own email preview open */
+if (IN_FRAME) document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#mail').open) parent.postMessage({ky:'esc'}, '*'); });
+/* Pick up changes saved by the other copy (the phone frame, or another tab) */
+window.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue) return;
+  try { const v = JSON.parse(e.newValue); if (v && Array.isArray(v.orders)) { S = {...S, ...v}; applyProducts(); render(); } } catch (_) {}
+});
+
 /* ------------------------------------------------------------------
    SHELL + ROUTER
 ------------------------------------------------------------------- */
@@ -800,12 +873,14 @@ function render(){
   const app = $('#app'), {page, arg} = route();
   const a = document.activeElement, fk = a && a.dataset ? a.dataset.fk : null;
   document.documentElement.lang = zh() ? 'zh-Hant' : 'en-CA';
+  if (IN_FRAME) parent.postMessage({ky:'top', v:S.auth ? 'strip' : ''}, '*');
+  else if ($('#phone').open && pvLang !== S.lang) { pvLang = S.lang; $('#pv-bar').innerHTML = vPhoneBar(); }
   if (!S.auth) { app.className = ''; app.innerHTML = vLogin(); document.title = t('Log in') + ' | KY Trading'; last = 'login'; refocus(fk); return; }
   const body = S.admin ? vAdmin() : ({catalog:vCatalog, cart:vCart, orders:vOrders, account:vAccount, product:() => vDetail(arg), confirmed:() => vConfirmed(arg)}[page] || vMissing)();
   app.className = S.admin ? '' : 'has-nav';
   const chipX = $('.chips') ? $('.chips').scrollLeft : 0;
-  app.innerHTML = `<div class="util"><div class="wrap in">${langSwitch()}<div class="switch" role="group" aria-label="${t('Demo view')}">
-      <button type="button" data-a="view" data-v="customer" data-fk="v-c" aria-pressed="${!S.admin}"><span>${t('Customer')}</span></button><button type="button" data-a="view" data-v="admin" data-fk="v-a" aria-pressed="${S.admin}"><span>${t('Admin')}</span></button></div></div></div>
+  app.innerHTML = `<div class="util"><div class="wrap in">${langSwitch()}<div class="util-r">${phoneBtn()}<div class="switch" role="group" aria-label="${t('Demo view')}">
+      <button type="button" data-a="view" data-v="customer" data-fk="v-c" aria-pressed="${!S.admin}"><span>${t('Customer')}</span></button><button type="button" data-a="view" data-v="admin" data-fk="v-a" aria-pressed="${S.admin}"><span>${t('Admin')}</span></button></div></div></div></div>
     <header class="top ${S.admin ? 'admin-top' : ''}"><div class="wrap in"><a href="#/catalog" ${S.admin ? 'data-a="noop"' : ''} aria-label="KY Trading">${brand()}</a>${S.admin ? `<span class="who">${t('Back office')}</span>` : `<span class="who">${esc(CUSTOMER.contact)}</span><nav class="dnav" aria-label="${t('Main')}">${navLinks(page)}</nav>`}</div></header>
     ${!S.admin && page === 'catalog' ? `${vHero()}` : ''}<main class="wrap">${body}</main>${S.admin ? '' : `<footer class="foot"><div class="wrap">${brand()}<p>${HELP.city}</p><p><a href="tel:${HELP.phone}">${HELP.phone}</a></p><p>${t('Monday to Friday, 9am to 5pm')}</p></div></footer>`}${S.admin ? '' : `<nav class="bnav" aria-label="${t('Main')}">${navLinks(page)}</nav>`}`;
   const key = S.admin ? 'admin/' + ui.tab : page + '/' + (arg || '');
@@ -905,15 +980,23 @@ const ACT = {
   },
   mail(d){ openMail(S.orders.find(x => x.no === d.v)); },
   closemail(){ $('#mail').close(); },
+  phone(){ openPhone(); },
+  closephone(){ $('#phone').close(); },
   view(d){ S.admin = d.v === 'admin'; ui.open.clear(); if (S.admin) { ui.filter = 'All'; ui.tab = 'orders'; } save(); render(); },
   logout(){ S.auth = false; S.admin = false; save(); go('#/catalog'); },
   reset(){ S = {...fresh(), auth:true, lang:S.lang}; applyProducts(); ui.q = ''; ui.cat = 'All'; ui.filter = 'All'; ui.detail = {}; ui.open.clear(); save(); render(); toast(t('Demo data reset')); }
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (b && !b.disabled) return ACT[b.dataset.a](b.dataset, e);
-  if (e.target.id === 'mail') e.target.close();
+  if (e.target.id === 'mail' || e.target.id === 'phone') e.target.close();
 });
 $('#mail').addEventListener('close', () => { const f = afterMail; afterMail = null; if (f) f(); });
+$('#phone').addEventListener('close', () => {
+  /* The page may have redrawn while the preview was open, so put focus back on the (new) button */
+  const b = $('.pv-btn'), a = document.activeElement;
+  $('#phone').innerHTML = '';
+  if (b && !(a && a.isConnected && $('#app').contains(a))) b.focus({preventScroll:true});
+});
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, ok = f.email.value.trim() && f.password.value;
@@ -948,6 +1031,8 @@ document.addEventListener('change', e => {
 });
 window.addEventListener('hashchange', () => { if (Date.now() - shownAt > 300) $('#toast').classList.remove('on'); render(); });
 render();
+/* A link ending in ?phone opens the phone preview straight away on a computer */
+if (!IN_FRAME && new URLSearchParams(location.search).has('phone') && matchMedia('(min-width:900px)').matches) openPhone();
 })();
 </script>
 </body>
